@@ -1,3 +1,4 @@
+
 {
   "name": "khata-by-cotech",
   "version": "1.0.0",
@@ -7,7 +8,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64"
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^37.2.6",
@@ -16,10 +17,20 @@
   "build": {
     "appId": "com.cotech.khata",
     "productName": "KHATA by CoTech",
-    "directories": { "output": "dist" },
-    "files": ["main.cjs", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
     "win": {
-      "target": [{"target":"nsis","arch":["x64"]}],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
       "artifactName": "KHATA-Setup-${version}.${ext}"
     },
     "nsis": {
